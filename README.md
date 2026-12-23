@@ -16,6 +16,11 @@
 > constrained decoder, HTTP API — and all of it runs without the UI.
 
 <p align="center">
+  <b>📄 Technical report:</b> <a href="reports/TECHNICAL_REPORT.pdf">PDF (7 pages)</a> &nbsp;·&nbsp; <a href="reports/TECHNICAL_REPORT.md">Markdown</a><br/>
+  <sub>Baseline, ablation table and failure analysis, with every number traced to the logs in this repo.</sub>
+</p>
+
+<p align="center">
   <img alt="Python" src="https://img.shields.io/badge/python-3.11-3776AB?style=flat-square&logo=python&logoColor=white"/>
   <img alt="PyTorch" src="https://img.shields.io/badge/pytorch-2.14%20%2B%20CUDA%2013-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/>
   <img alt="basic desk sheet: included" src="https://img.shields.io/badge/desk_sheet-included-2ea44f?style=flat-square"/>
@@ -456,7 +461,7 @@ the same measurements attached.
 - **The syllable counter is a heuristic**, roughly ±1 on unusual words, which is why the UI reports a distance rather than claiming a perfect haiku.
 - **No GPU, no speed.** The model runs on CPU as well, but a poem takes seconds rather than a fraction of one.
 
-More detail, including every experiment that failed: [PROGRESS.md](docs/PROGRESS.md) for the log, [RUNBOOK.md](docs/RUNBOOK.md) for commands and expectations, [SYNTH_CORPUS_REPORT.md](docs/SYNTH_CORPUS_REPORT.md) for the authored-data work.
+More detail, including every experiment that failed: [TECHNICAL_REPORT.md](reports/TECHNICAL_REPORT.md) (PDF: [reports/TECHNICAL_REPORT.pdf](reports/TECHNICAL_REPORT.pdf)) for the baseline, ablations and failure analysis, [PROGRESS.md](docs/PROGRESS.md) for the log, [RUNBOOK.md](docs/RUNBOOK.md) for commands and expectations, [SYNTH_CORPUS_REPORT.md](docs/SYNTH_CORPUS_REPORT.md) for the authored-data work.
 
 ---
 
