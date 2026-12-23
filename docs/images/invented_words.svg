@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="366" viewBox="0 0 800 366" font-family="Georgia, serif">
+<rect width="800" height="366" fill="#fffaf8"/>
+<rect width="800" height="366" fill="#fffaf8"/>
+<text x="300" y="36" font-size="20" fill="#241a20" font-weight="bold">What actually moved the weights</text>
+<text x="300" y="58" font-size="12.5" fill="#8a7480">Invented words in raw samples - share of poems (n=240 per model) with</text>
+<line x1="300.0" y1="86" x2="300.0" y2="320" stroke="#eadfe4" stroke-width="1"/>
+<text x="300.0" y="338" font-size="11.5" fill="#8a7480" text-anchor="middle">0%</text>
+<line x1="415.0" y1="86" x2="415.0" y2="320" stroke="#eadfe4" stroke-width="1"/>
+<text x="415.0" y="338" font-size="11.5" fill="#8a7480" text-anchor="middle">10%</text>
+<line x1="530.0" y1="86" x2="530.0" y2="320" stroke="#eadfe4" stroke-width="1"/>
+<text x="530.0" y="338" font-size="11.5" fill="#8a7480" text-anchor="middle">20%</text>
+<line x1="645.0" y1="86" x2="645.0" y2="320" stroke="#eadfe4" stroke-width="1"/>
+<text x="645.0" y="338" font-size="11.5" fill="#8a7480" text-anchor="middle">30%</text>
+<line x1="760.0" y1="86" x2="760.0" y2="320" stroke="#eadfe4" stroke-width="1"/>
+<text x="760.0" y="338" font-size="11.5" fill="#8a7480" text-anchor="middle">40%</text>
+<text x="300" y="74" font-size="12.5" fill="#8a7480">at least one word absent from the training corpus. Filters off, best-of-1.</text>
+<text x="288" y="120.0" font-size="13" fill="#241a20" text-anchor="end">pretrain v1 · 15.4M tok</text>
+<rect x="300" y="104" width="391.0" height="22" rx="2" fill="#8a7480"/>
+<text x="698.0" y="120.0" font-size="13" fill="#241a20" font-weight="bold">34%</text>
+<text x="288" y="186.0" font-size="13" fill="#241a20" text-anchor="end">pretrain v2 · 54.35M tok (live)</text>
+<text x="288" y="202.0" font-size="11" fill="#8a7480" text-anchor="end">corpus 3.5× · invented words −10 pts</text>
+<rect x="300" y="170" width="276.0" height="22" rx="2" fill="#b4415f"/>
+<text x="583.0" y="186.0" font-size="13" fill="#241a20" font-weight="bold">24%</text>
+<text x="288" y="252.0" font-size="13" fill="#241a20" text-anchor="end">33.65M params · same corpus</text>
+<text x="288" y="268.0" font-size="11" fill="#8a7480" text-anchor="end">better val loss, worse raw output</text>
+<rect x="300" y="236" width="368.0" height="22" rx="2" fill="#8a7480"/>
+<text x="675.0" y="252.0" font-size="13" fill="#241a20" font-weight="bold">32%</text>
+<text x="288" y="318.0" font-size="13" fill="#241a20" text-anchor="end">self-distilled · offline</text>
+<text x="288" y="334.0" font-size="11" fill="#8a7480" text-anchor="end">never promoted (repeats rose)</text>
+<rect x="300" y="302" width="207.0" height="22" rx="2" fill="#5c7d8a"/>
+<text x="514.0" y="318.0" font-size="13" fill="#241a20" font-weight="bold">18%</text>
+</svg>

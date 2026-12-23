@@ -395,7 +395,11 @@ def main() -> None:
         # --- Module 12: the HTTP API the front end talks to (real socket, tiny checkpoint) ---
         assert server_mod.clamped({"count": 99}, "count", 1, 1, server_mod.MAX_COUNT) == server_mod.MAX_COUNT
         assert server_mod.clamped({"temperature": "hot"}, "temperature", 0.8, 0.1, 2.0) == 0.8
-        assert server_mod.registry_payload()[0]["id"], "real checkpoints must be listed"
+        # a fresh clone (and CI) has no checkpoints/ — the /api/models check below injects
+        # its own registry, so an empty real registry is fine here. On a machine that has
+        # trained at least once, the real registry must still list every checkpoint.
+        if server_mod.registry_payload():
+            assert server_mod.registry_payload()[0]["id"], "real checkpoints must be listed"
         real_registry = server_mod.model_registry
         server_mod.model_registry = lambda: {"smoke": ckpt / "best.pt"}
         server_mod.Handler.log_message = lambda *a, **k: None            # keep the test output clean

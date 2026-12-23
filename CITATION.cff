@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "HAIKU ZERO: form by construction in a 15.8M-parameter haiku model"
+message: >-
+  If you use HAIKU ZERO in academic or educational work, please cite this
+  repository and the technical report in reports/.
+type: software
+authors:
+  - name: Harsh, Kumar
+    email: kumar.harshzzz04@gmail.com
+    website: https://github.com/kumarharshzzz04
+version: 1.0.0
+date-released: "2026-12-23"
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/kumarharshzzz04/haiku-zero"
+url: "https://github.com/kumarharshzzz04/haiku-zero"
+abstract: >-
+  A 15.79M-parameter decoder-only transformer that writes three-line haiku,
+  trained from scratch in two stages on one consumer GPU (54.35M tokens of
+  public-domain poetry, then 40,924 authentic haiku). The central finding is
+  negative and useful: at this scale the weights cannot reliably count
+  syllables, so 5-7-5 is enforced by a metered decoder that masks every token
+  that would overshoot a line target - turning a 0% exact-rate baseline into
+  100% on a fixed 24-poem gate. The report measures the baseline, ablates
+  each training and decoding lever, and documents the failures that remain.
+keywords:
+  - natural language processing
+  - transformer
+  - constrained decoding
+  - haiku
+  - small language models
+  - reproducibility
+  - single-GPU training

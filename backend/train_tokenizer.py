@@ -9,7 +9,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+try:
+    from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+except ImportError as _e:  # tokenizers 1.0 removed the training API this module needs
+    raise SystemExit(
+        "tokenizers >=1.0 cannot train a tokenizer (the trainers module was removed); "
+        "install tokenizers>=0.20,<1.0 - see requirements.txt"
+    ) from _e
 
 if __package__ in (None, ""):  # allow: python backend/train_tokenizer.py
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

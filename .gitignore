@@ -58,6 +58,9 @@ docs/.chrome-profile/
 _*.png
 *.pdf
 *.zip
+# ...except the technical report: it is the public record of every claim the
+# README makes and must never silently disappear on a bulk add
+!reports/TECHNICAL_REPORT.pdf
 
 # tokenizer.json is NOT ignored: it is 258 KB, deterministic, and the one file a
 # supplied checkpoint cannot run without. backend.train_tokenizer rewrites it.

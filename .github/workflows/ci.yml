@@ -1,0 +1,57 @@
+# CI for HAIKU ZERO.
+#
+# The model stack is torch + tokenizers only (everything else in the repo is
+# stdlib), so CPU runners are enough: tests/test_smoke.py builds a tiny
+# fixture corpus, tokenizes it, trains a 2-layer model for 2 steps, reloads
+# the checkpoint and exercises the metered decoder + HTTP API end to end.
+# The quality gate's --self-test proves the comparator itself can fail on
+# every metric it guards (no checkpoint needed).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: smoke (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the model stack (CPU build of torch, no CUDA)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "tokenizers>=0.20,<1.0"
+
+      - name: Pipeline smoke test (data -> tokenizer -> model -> decoder -> HTTP API)
+        run: python tests/test_smoke.py
+
+      # tests/test_intake_formats.py is NOT a CI step: it also asserts against the
+      # vetted AI-batch artifacts under data/raw_ai/, which are rebuilt by
+      # scripts/data/import_ai_haiku.py on a working machine (they are not in git).
+
+      - name: Quality gate comparator self-test (proves the gate can fail)
+        run: python scripts/eval/quality_floor.py --self-test
+
+      - name: Meter counter spot checks
+        run: |
+          python - <<'PY'
+          from backend import meter_check
+          assert meter_check.line_syllables("the old silent pond") == 5
+          assert meter_check.line_syllables("a frog jumps into the pond") == 7
+          assert meter_check.is_haiku(["the old silent pond",
+                                       "a frog jumps into the pond",
+                                       "splash silence again"])
+          assert meter_check.distance((5, 7, 5)) == 0
+          assert meter_check.distance((4, 6, 6)) == 3
+          print("meter ok: 5-7-5 read back exactly, distance 0/3")
+          PY

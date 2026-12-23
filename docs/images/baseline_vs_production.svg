@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="356" viewBox="0 0 800 356" font-family="Georgia, serif">
+<rect width="800" height="356" fill="#fffaf8"/>
+<rect width="800" height="356" fill="#fffaf8"/>
+<text x="190" y="36" font-size="20" fill="#241a20" font-weight="bold">Raw model vs. production pipeline</text>
+<text x="190" y="58" font-size="12.5" fill="#8a7480">Raw = best-of-1, filters off, free sampling (240 poems).</text>
+<line x1="190.0" y1="86" x2="190.0" y2="310" stroke="#eadfe4" stroke-width="1"/>
+<text x="190.0" y="328" font-size="11.5" fill="#8a7480" text-anchor="middle">0%</text>
+<line x1="332.5" y1="86" x2="332.5" y2="310" stroke="#eadfe4" stroke-width="1"/>
+<text x="332.5" y="328" font-size="11.5" fill="#8a7480" text-anchor="middle">25%</text>
+<line x1="475.0" y1="86" x2="475.0" y2="310" stroke="#eadfe4" stroke-width="1"/>
+<text x="475.0" y="328" font-size="11.5" fill="#8a7480" text-anchor="middle">50%</text>
+<line x1="617.5" y1="86" x2="617.5" y2="310" stroke="#eadfe4" stroke-width="1"/>
+<text x="617.5" y="328" font-size="11.5" fill="#8a7480" text-anchor="middle">75%</text>
+<line x1="760.0" y1="86" x2="760.0" y2="310" stroke="#eadfe4" stroke-width="1"/>
+<text x="760.0" y="328" font-size="11.5" fill="#8a7480" text-anchor="middle">100%</text>
+<text x="190" y="74" font-size="12.5" fill="#8a7480">Production = strict metered decoder + best-of-4 + rerank (150 poems).</text>
+<text x="178" y="129.0" font-size="13" fill="#241a20" text-anchor="end">exact 5-7-5</text>
+<text x="197.0" y="116.0" font-size="11.5" fill="#8a7480" text-anchor="start">0%</text>
+<rect x="190" y="125" width="570.0" height="16" rx="2" fill="#b4415f"/>
+<text x="767.0" y="137.0" font-size="11.5" fill="#241a20" text-anchor="start">100%</text>
+<text x="178" y="176.0" font-size="13" fill="#241a20" text-anchor="end">invented words</text>
+<rect x="190" y="151" width="136.8" height="16" rx="2" fill="#8a7480"/>
+<text x="333.8" y="163.0" font-size="11.5" fill="#241a20" text-anchor="start">24%</text>
+<text x="197.0" y="184.0" font-size="11.5" fill="#8a7480" text-anchor="start">0%</text>
+<text x="178" y="223.0" font-size="13" fill="#241a20" text-anchor="end">content repeats</text>
+<rect x="190" y="198" width="148.2" height="16" rx="2" fill="#8a7480"/>
+<text x="345.2" y="210.0" font-size="11.5" fill="#241a20" text-anchor="start">26%</text>
+<text x="197.0" y="231.0" font-size="11.5" fill="#8a7480" text-anchor="start">0%</text>
+<text x="178" y="270.0" font-size="13" fill="#241a20" text-anchor="end">seed word present</text>
+<rect x="190" y="245" width="530.1" height="16" rx="2" fill="#8a7480"/>
+<text x="727.1" y="257.0" font-size="11.5" fill="#241a20" text-anchor="start">93%</text>
+<rect x="190" y="266" width="570.0" height="16" rx="2" fill="#b4415f"/>
+<text x="767.0" y="278.0" font-size="11.5" fill="#241a20" text-anchor="start">100%</text>
+<rect x="584" y="340" width="11" height="11" rx="2" fill="#8a7480"/>
+<text x="600" y="350" font-size="12" fill="#241a20">raw model</text>
+<rect x="676" y="340" width="11" height="11" rx="2" fill="#b4415f"/>
+<text x="692" y="350" font-size="12" fill="#241a20">production</text>
+</svg>

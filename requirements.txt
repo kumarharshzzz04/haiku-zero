@@ -2,8 +2,10 @@
 #   pip install torch --index-url https://download.pytorch.org/whl/cu130
 torch>=2.9
 
-# tokenizer
-tokenizers>=0.20
+# tokenizer — <1.0 is a hard bound, not a preference: tokenizers 1.0 removed the
+# training API (trainers.BpeTrainer / train_from_iterator) that backend.train_tokenizer
+# needs, and 0.20-0.21 is what the checked-in tokenizer.json was produced with
+tokenizers>=0.20,<1.0
 
 # used by the data scripts and the AI-batch vetter, not by the model itself
 numpy>=2.0
